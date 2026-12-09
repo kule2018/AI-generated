@@ -1,0 +1,6 @@
+allowBuilds:
+  '@nestjs/core': false
+  '@prisma/client': false
+  bcrypt: false
+  esbuild: false
+  msgpackr-extract: false
