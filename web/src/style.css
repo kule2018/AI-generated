@@ -1,0 +1,170 @@
+/* ===================================================================
+ * 全局设计系统 —— 蓝色情报分析平台
+ * =================================================================== */
+
+:root {
+  /* 主色 */
+  --c-primary: #1d4ed8;
+  --c-primary-light: #3b82f6;
+  --c-primary-dark: #1e3a8a;
+  --c-primary-soft: #eff6ff;
+
+  /* 中性 */
+  --c-bg: #f4f6fb;
+  --c-card: #ffffff;
+  --c-border: #e6ebf2;
+  --c-text: #1f2937;
+  --c-text-2: #64748b;
+  --c-text-3: #94a3b8;
+
+  /* 语义色 */
+  --c-success: #10b981;
+  --c-warning: #f59e0b;
+  --c-danger: #ef4444;
+  --c-info: #0ea5e9;
+
+  /* 圆角 / 阴影 */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 4px 12px rgba(29, 78, 216, 0.12), 0 12px 32px rgba(29, 78, 216, 0.10);
+
+  --topbar-h: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-size: 14px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 通用卡片 ---------- */
+.panel {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel-pad {
+  padding: 20px 24px;
+}
+
+/* ---------- 页面头 ---------- */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-text);
+  letter-spacing: 0.5px;
+}
+
+.page-head .subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--c-text-2);
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tag-blue { background: #e0ecff; color: #1d4ed8; }
+.tag-green { background: #d6f5e8; color: #059669; }
+.tag-orange { background: #fdeccb; color: #c2740a; }
+.tag-purple { background: #ece4ff; color: #6d28d9; }
+.tag-gray { background: #eef1f5; color: #64748b; }
+.tag-red { background: #fde2e2; color: #dc2626; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  color: var(--c-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn:hover { border-color: var(--c-primary-light); color: var(--c-primary); }
+.btn-primary {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--c-primary-light); border-color: var(--c-primary-light); color: #fff; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--c-text-2); }
+.btn-ghost:hover { background: var(--c-primary-soft); color: var(--c-primary); }
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cdd6e4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #b3c0d6; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 动画 ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease both; }
+
+/* ---------- 工具类 ---------- */
+.flex { display: flex; }
+.between { justify-content: space-between; }
+.items-center { align-items: center; }
+.gap-s { gap: 8px; }
+.gap-m { gap: 14px; }
+.muted { color: var(--c-text-2); }
+.muted-2 { color: var(--c-text-3); }
+.mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+
+/* ---------- 告警页弹窗(仅布局微调,不动 z-index/overlay) ---------- */
+.alert-dialog .el-dialog__body {
+  padding: 18px 22px 6px;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+.alert-dialog .smtp-port-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--c-text-3);
+}
